@@ -54,6 +54,7 @@ npm run dist:mac
 Optional:
 
 - Set `APPLE_KEYCHAIN_PROFILE` to use `notarytool` keychain credentials instead of Apple ID/app password.
+- Set `APPLE_KEYCHAIN=~/Library/Keychains/login.keychain-db` if the keychain profile is not found during automated builds.
 - Set `SKIP_NOTARIZE=true` to skip notarization for local test builds.
 
 ## Features

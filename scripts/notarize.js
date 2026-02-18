@@ -24,6 +24,9 @@ exports.default = async function notarizeApp(context) {
 
   const appBundleId = context.packager.appInfo.id;
   const keychainProfile = process.env.APPLE_KEYCHAIN_PROFILE;
+  const defaultKeychain = path.join(process.env.HOME || "", "Library/Keychains/login.keychain-db");
+  const configuredKeychain = process.env.APPLE_KEYCHAIN || defaultKeychain;
+  const keychain = configuredKeychain && fs.existsSync(configuredKeychain) ? configuredKeychain : undefined;
   const appleId = process.env.APPLE_ID;
   const appleIdPassword = process.env.APPLE_APP_SPECIFIC_PASSWORD;
   const teamId = process.env.APPLE_TEAM_ID;
@@ -34,7 +37,8 @@ exports.default = async function notarizeApp(context) {
       tool: "notarytool",
       appPath,
       appBundleId,
-      keychainProfile
+      keychainProfile,
+      keychain
     };
   } else if (appleId && appleIdPassword && teamId) {
     options = {
