@@ -42,6 +42,7 @@
       "gatekeeperAssess": false,
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.inherit.plist",
+      "icon": "build/icon.icns",
       "target": [
         "dmg",
         "zip"
@@ -49,11 +50,13 @@
       "category": "public.app-category.video"
     },
     "win": {
+      "icon": "build/icon.ico",
       "target": [
         "nsis"
       ]
     },
     "linux": {
+      "icon": "build/icon.png",
       "target": [
         "AppImage"
       ]

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="52" y="52" width="920" height="920" rx="214" fill="#13223f"/>
+
+  <g opacity="0.2">
+    <circle cx="220" cy="220" r="150" fill="#38bdf8"/>
+    <circle cx="812" cy="808" r="180" fill="#2dd4bf"/>
+  </g>
+
+  <rect x="177" y="245" width="372" height="278" rx="58" fill="#020617" opacity="0.28"/>
+  <rect x="499" y="431" width="372" height="278" rx="58" fill="#020617" opacity="0.28"/>
+  <rect x="165" y="230" width="372" height="278" rx="58" fill="#2563eb"/>
+  <rect x="487" y="416" width="372" height="278" rx="58" fill="#0f766e"/>
+
+  <polygon points="307,310 307,428 420,369" fill="#f8fafc"/>
+
+  <g fill="#f8fafc">
+    <rect x="586" y="552" width="22" height="70" rx="11"/>
+    <rect x="622" y="532" width="22" height="110" rx="11"/>
+    <rect x="658" y="548" width="22" height="78" rx="11"/>
+    <rect x="694" y="518" width="22" height="138" rx="11"/>
+    <rect x="730" y="542" width="22" height="90" rx="11"/>
+    <rect x="766" y="560" width="22" height="54" rx="11"/>
+  </g>
+
+  <circle cx="512" cy="524" r="98" fill="#020617" opacity="0.24"/>
+  <circle cx="512" cy="512" r="98" fill="#f8fafc"/>
+  <rect x="500" y="458" width="24" height="108" rx="12" fill="#0f172a"/>
+  <rect x="458" y="500" width="108" height="24" rx="12" fill="#0f172a"/>
+</svg>
