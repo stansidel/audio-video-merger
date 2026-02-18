@@ -1,0 +1,21 @@
+{
+  "name": "audio-video-merger",
+  "version": "1.0.0",
+  "description": "Desktop UI wrapper around ffmpeg for muxing audio into video",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "ffmpeg",
+    "video",
+    "audio",
+    "mux"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^32.2.0"
+  }
+}

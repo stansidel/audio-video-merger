@@ -1,0 +1,149 @@
+:root {
+  --bg-a: #f4f8ff;
+  --bg-b: #dde9ff;
+  --card: #ffffffd9;
+  --text: #1a2640;
+  --muted: #4f607f;
+  --accent: #0f6ed8;
+  --accent-strong: #0c4f9a;
+  --ok: #1f7a39;
+  --warn: #9f6a00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, #ffffff 0%, transparent 40%),
+    linear-gradient(135deg, var(--bg-a), var(--bg-b));
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.app-shell {
+  width: min(920px, 100%);
+  background: var(--card);
+  border: 1px solid #bfd2f4;
+  border-radius: 18px;
+  box-shadow: 0 12px 34px #2752971f;
+  padding: 24px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.hero p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.drop-grid {
+  margin-top: 20px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.drop-zone {
+  border: 2px dashed #9eb7e4;
+  border-radius: 14px;
+  padding: 18px;
+  min-height: 180px;
+  background: #ffffffcf;
+  cursor: pointer;
+  transition: border-color 120ms ease, transform 120ms ease, background-color 120ms ease;
+}
+
+.drop-zone h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.drop-zone:focus-visible {
+  outline: 3px solid #aac9ff;
+  outline-offset: 2px;
+}
+
+.drop-zone.drag-over {
+  border-color: var(--accent);
+  background: #eff5ff;
+  transform: translateY(-1px);
+}
+
+.drop-zone.ready {
+  border-color: var(--ok);
+}
+
+.drop-prompt {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.file-name {
+  margin: 16px 0 0;
+  word-break: break-word;
+  font-weight: 600;
+}
+
+.actions {
+  margin-top: 18px;
+}
+
+#merge-btn {
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 20px;
+  min-width: 190px;
+  cursor: pointer;
+}
+
+#merge-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.status-area {
+  margin-top: 18px;
+}
+
+.progress-wrap {
+  height: 12px;
+  background: #dbe7ff;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #17a57c, #2286d9);
+  transition: width 120ms linear;
+}
+
+#status-text {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+#status-text.warn {
+  color: var(--warn);
+}
+
+@media (max-width: 740px) {
+  .drop-grid {
+    grid-template-columns: 1fr;
+  }
+}

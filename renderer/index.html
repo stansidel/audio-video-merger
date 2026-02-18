@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio + Video Merger</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>Audio + Video Merger</h1>
+        <p>Mux one video file and one audio file using ffmpeg.</p>
+      </header>
+
+      <section class="drop-grid">
+        <article
+          id="video-drop"
+          class="drop-zone"
+          data-kind="video"
+          tabindex="0"
+          aria-label="Drop video file"
+        >
+          <h2>Video File</h2>
+          <p class="drop-prompt">Drop here or click to choose</p>
+          <p id="video-name" class="file-name">No file selected</p>
+        </article>
+
+        <article
+          id="audio-drop"
+          class="drop-zone"
+          data-kind="audio"
+          tabindex="0"
+          aria-label="Drop audio file"
+        >
+          <h2>Audio File</h2>
+          <p class="drop-prompt">Drop here or click to choose</p>
+          <p id="audio-name" class="file-name">No file selected</p>
+        </article>
+      </section>
+
+      <div class="actions">
+        <button id="merge-btn" type="button" disabled>Merge Files</button>
+      </div>
+
+      <section class="status-area">
+        <div class="progress-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="status-text">Select one video and one audio file.</p>
+      </section>
+    </main>
+
+    <input id="video-picker" type="file" accept="video/*" hidden />
+    <input id="audio-picker" type="file" accept="audio/*" hidden />
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
