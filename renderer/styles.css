@@ -98,6 +98,23 @@ body {
   margin-top: 18px;
 }
 
+.duration-warning {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 2px solid #b10000;
+  border-radius: 12px;
+  background: #ffe7e7;
+  color: #5b0000;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.duration-warning.visible {
+  display: block;
+}
+
 #merge-btn {
   border: none;
   border-radius: 999px;

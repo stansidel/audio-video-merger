@@ -29,5 +29,6 @@ npm start
   - Disabled while merge is running
 - Save dialog for output location/file name before merge starts
 - ffmpeg progress display when available (`-progress pipe:2`)
-- Optional duration mismatch warning (uses `ffprobe` if found)
-
+- Duration check runs after file selection changes (uses `ffprobe` if found)
+- Prominent mismatch warning in UI when durations differ
+- Confirmation popup before merge when durations differ

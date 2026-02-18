@@ -3,6 +3,7 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 
 let mainWindow;
+const DURATION_MISMATCH_THRESHOLD_SECONDS = 0.5;
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -92,11 +93,16 @@ function probeDurationSeconds(filePath) {
   });
 }
 
-ipcMain.handle("merge-media", async (_event, payload) => {
-  const { videoPath, audioPath, outputPath } = payload || {};
-
-  if (!videoPath || !audioPath || !outputPath) {
-    return { ok: false, error: "Missing required file path(s)." };
+ipcMain.handle("check-duration-mismatch", async (_event, payload) => {
+  const { videoPath, audioPath } = payload || {};
+  if (!videoPath || !audioPath) {
+    return {
+      ok: false,
+      error: "Missing required file path(s).",
+      mismatch: false,
+      videoDurationSeconds: null,
+      audioDurationSeconds: null
+    };
   }
 
   const [videoDurationSeconds, audioDurationSeconds] = await Promise.all([
@@ -104,16 +110,55 @@ ipcMain.handle("merge-media", async (_event, payload) => {
     probeDurationSeconds(audioPath)
   ]);
 
-  let durationWarning = null;
-  if (
-    Number.isFinite(videoDurationSeconds) &&
-    Number.isFinite(audioDurationSeconds) &&
-    Math.abs(videoDurationSeconds - audioDurationSeconds) > 0.5
-  ) {
-    durationWarning =
-      `Duration mismatch: video ${videoDurationSeconds.toFixed(2)}s, ` +
-      `audio ${audioDurationSeconds.toFixed(2)}s`;
+  if (!Number.isFinite(videoDurationSeconds) || !Number.isFinite(audioDurationSeconds)) {
+    return {
+      ok: false,
+      error: "Could not read one or both durations with ffprobe.",
+      mismatch: false,
+      videoDurationSeconds,
+      audioDurationSeconds
+    };
   }
+
+  return {
+    ok: true,
+    mismatch:
+      Math.abs(videoDurationSeconds - audioDurationSeconds) > DURATION_MISMATCH_THRESHOLD_SECONDS,
+    videoDurationSeconds,
+    audioDurationSeconds
+  };
+});
+
+ipcMain.handle("confirm-duration-mismatch", async (_event, payload) => {
+  const { videoDurationSeconds, audioDurationSeconds } = payload || {};
+  const videoLabel = Number.isFinite(videoDurationSeconds)
+    ? `${videoDurationSeconds.toFixed(2)}s`
+    : "Unknown";
+  const audioLabel = Number.isFinite(audioDurationSeconds)
+    ? `${audioDurationSeconds.toFixed(2)}s`
+    : "Unknown";
+
+  const result = await dialog.showMessageBox(mainWindow, {
+    type: "warning",
+    title: "Duration Mismatch",
+    message: "Video and audio durations do not match.",
+    detail: `Video: ${videoLabel}\nAudio: ${audioLabel}\n\nContinue merging anyway?`,
+    buttons: ["Continue", "Cancel"],
+    defaultId: 1,
+    cancelId: 1
+  });
+
+  return result.response === 0;
+});
+
+ipcMain.handle("merge-media", async (_event, payload) => {
+  const { videoPath, audioPath, outputPath } = payload || {};
+
+  if (!videoPath || !audioPath || !outputPath) {
+    return { ok: false, error: "Missing required file path(s)." };
+  }
+
+  const videoDurationSeconds = await probeDurationSeconds(videoPath);
 
   return new Promise((resolve) => {
     const ffmpegArgs = [
@@ -181,16 +226,14 @@ ipcMain.handle("merge-media", async (_event, payload) => {
       if (code === 0) {
         resolve({
           ok: true,
-          outputPath,
-          durationWarning
+          outputPath
         });
         return;
       }
 
       resolve({
         ok: false,
-        error: `ffmpeg exited with code ${code}.`,
-        durationWarning
+        error: `ffmpeg exited with code ${code}.`
       });
     });
   });
