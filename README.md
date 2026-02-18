@@ -6,18 +6,55 @@ Electron desktop app that wraps:
 ffmpeg -i video_in.mp4 -i audio_in.mp4 -c copy merged_out.mp4
 ```
 
-## Requirements
+## Development Requirements
 
 - Node.js 18+ (or current LTS)
-- `ffmpeg` available on your shell `PATH`
-- Optional: `ffprobe` on `PATH` for duration checks
+- npm
 
-## Run
+## Run (Dev)
 
 ```bash
 npm install
 npm start
 ```
+
+## Build Standalone App
+
+The packaged app includes bundled `ffmpeg` and `ffprobe`, so end users do not need Node.js, Homebrew, or any extra dependency manager.
+
+```bash
+npm run dist
+```
+
+Build outputs are written to `dist/`:
+
+- macOS: `.dmg` and `.zip`
+- Windows: NSIS installer (`.exe`)
+- Linux: `AppImage`
+
+## macOS Signing + Notarization
+
+The project is configured for macOS hardened runtime signing and notarization via `electron-builder` `afterSign`.
+
+Set these environment variables before running a mac build:
+
+```bash
+export CSC_NAME="Developer ID Application: Your Name (TEAMID)"
+export APPLE_ID="you@example.com"
+export APPLE_APP_SPECIFIC_PASSWORD="xxxx-xxxx-xxxx-xxxx"
+export APPLE_TEAM_ID="TEAMID"
+```
+
+Then build:
+
+```bash
+npm run dist:mac
+```
+
+Optional:
+
+- Set `APPLE_KEYCHAIN_PROFILE` to use `notarytool` keychain credentials instead of Apple ID/app password.
+- Set `SKIP_NOTARIZE=true` to skip notarization for local test builds.
 
 ## Features
 

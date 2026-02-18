@@ -1,9 +1,25 @@
 const { app, BrowserWindow, dialog, ipcMain } = require("electron");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
+const ffmpegStaticPath = require("ffmpeg-static");
+const ffprobeStatic = require("ffprobe-static");
 
 let mainWindow;
 const DURATION_MISMATCH_THRESHOLD_SECONDS = 0.5;
+const ffmpegCommand = resolveBundledBinaryPath(ffmpegStaticPath) || "ffmpeg";
+const ffprobeCommand = resolveBundledBinaryPath(ffprobeStatic?.path) || "ffprobe";
+
+function resolveBundledBinaryPath(binaryPath) {
+  if (typeof binaryPath !== "string" || binaryPath.length === 0) {
+    return null;
+  }
+
+  if (!app.isPackaged) {
+    return binaryPath;
+  }
+
+  return binaryPath.replace("app.asar", "app.asar.unpacked");
+}
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -61,7 +77,7 @@ function parseTimestampToSeconds(value) {
 
 function probeDurationSeconds(filePath) {
   return new Promise((resolve) => {
-    const ffprobe = spawn("ffprobe", [
+    const ffprobe = spawn(ffprobeCommand, [
       "-v",
       "error",
       "-show_entries",
@@ -175,7 +191,7 @@ ipcMain.handle("merge-media", async (_event, payload) => {
       outputPath
     ];
 
-    const ffmpeg = spawn("ffmpeg", ffmpegArgs);
+    const ffmpeg = spawn(ffmpegCommand, ffmpegArgs);
     let stderrBuffer = "";
     let mergedDurationSeconds = 0;
     const totalSeconds = Number.isFinite(videoDurationSeconds) ? videoDurationSeconds : null;
@@ -215,7 +231,11 @@ ipcMain.handle("merge-media", async (_event, payload) => {
 
     ffmpeg.on("error", (error) => {
       if (error.code === "ENOENT") {
-        resolve({ ok: false, error: "ffmpeg is not installed or not in PATH." });
+        resolve({
+          ok: false,
+          error:
+            "ffmpeg executable is unavailable. Reinstall the app or install ffmpeg on your PATH."
+        });
         return;
       }
 
